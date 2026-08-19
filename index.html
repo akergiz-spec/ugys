@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>УГЫС — творческое объединение</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Russo+One&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: #0a0a0f;
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 120px;
+        }
+
+        .header {
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Russo One', sans-serif;
+            font-size: 32px;
+            background: linear-gradient(135deg, #f0e6d0, #d4af37, #f0e6d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            letter-spacing: 4px;
+        }
+
+        .nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #fff;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(ellipse at 50% 50%, #1a0a2e 0%, #0a0a0f 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(150, 50, 200, 0.05) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -50px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #d4af37, #f0e6d0);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin: 0 auto 30px;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 60px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 100px rgba(212, 175, 55, 0.6); }
+        }
+
+        .hero h1 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 64px;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #d4af37, #f0e6d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #b8962e);
+            color: #0a0a0f;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+        }
+
+        .artists-section {
+            padding: 80px 20px;
+            background: #0a0a0f;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Russo One', sans-serif;
+            font-size: 40px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .section-title span {
+            color: #d4af37;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .genre-section {
+            margin-bottom: 60px;
+        }
+
+        .genre-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .genre-header .genre-icon {
+            font-size: 28px;
+        }
+
+        .genre-header h3 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: #d4af37;
+        }
+
+        .genre-header .genre-count {
+            font-size: 14px;
+            color: #666;
+            font-family: 'Segoe UI', sans-serif;
+            margin-left: auto;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .artist-card {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artist-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(150, 50, 200, 0.05));
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .artist-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .artist-card:hover::before {
+            opacity: 1;
+        }
+
+        .artist-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(150, 50, 200, 0.2));
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            z-index: 1;
+            transition: 0.4s;
+        }
+
+        .artist-card:hover .artist-avatar {
+            border-color: #d4af37;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .artist-card h3 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 22px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .artist-card .track-count {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .artist-card .track-count span {
+            color: #d4af37;
+        }
+
+        .track-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-track {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #d4af37;
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-track:hover {
+            background: #d4af37;
+            color: #0a0a0f;
+            border-color: #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            transform: scale(1.05);
+        }
+
+        .contact-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #0a0a0f, #120a1a);
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .contact-section h2 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            color: #888;
+            font-family: 'Segoe UI', sans-serif;
+            margin-bottom: 30px;
+        }
+
+        .btn-contact {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 14px 45px;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-contact:hover {
+            background: #d4af37;
+            color: #0a0a0f;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            transform: scale(1.05);
+        }
+
+        .footer {
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            font-family: 'Segoe UI', sans-serif;
+            color: #333;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .footer span {
+            color: #d4af37;
+        }
+
+        /* ======================================== */
+        /* ===== ПЛЕЕР RICK & MORTY ===== */
+        /* ======================================== */
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(8, 8, 12, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid rgba(0, 200, 100, 0.3);
+            padding: 8px 16px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: nowrap;
+            transition: 0.4s;
+            min-height: 72px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .player-bar.hidden {
+            transform: translateY(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .player-bar.playing {
+            border-top-color: rgba(0, 200, 100, 0.6);
+            box-shadow: 0 -4px 40px rgba(0, 200, 100, 0.05);
+        }
+
+        /* ===== RICK (СЛЕВА) ===== */
+        .rick-character {
+            position: relative;
+            z-index: 1;
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            line-height: 1.1;
+            text-align: center;
+            filter: grayscale(0.2);
+            transition: 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .player-bar.playing .rick-character {
+            animation: rickMove 0.6s ease-in-out infinite alternate;
+            filter: grayscale(0);
+        }
+
+        @keyframes rickMove {
+            0% { transform: translateY(0) rotate(-2deg) scale(1); }
+            100% { transform: translateY(-6px) rotate(2deg) scale(1.02); }
+        }
+
+        .rick-character .rick-label {
+            font-size: 6px;
+            color: #55aa55;
+            letter-spacing: 1px;
+            margin-top: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .player-bar.playing .rick-character .rick-label {
+            color: #88ff88;
+            text-shadow: 0 0 20px rgba(0, 200, 100, 0.3);
+        }
+
+        /* ===== MORTY (СПРАВА) ===== */
+        .morty-character {
+            position: relative;
+            z-index: 1;
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            line-height: 1.1;
+            text-align: center;
+            filter: grayscale(0.2);
+            transition: 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .player-bar.playing .morty-character {
+            animation: mortyMove 0.9s ease-in-out infinite alternate;
+            filter: grayscale(0);
+        }
+
+        @keyframes mortyMove {
+            0% { transform: translateX(0) rotate(0deg) scale(1); }
+            100% { transform: translateX(4px) rotate(4deg) scale(1.03); }
+        }
+
+        .morty-character .morty-label {
+            font-size: 6px;
+            color: #ff8844;
+            letter-spacing: 1px;
+            margin-top: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .player-bar.playing .morty-character .morty-label {
+            color: #ffaa66;
+            text-shadow: 0 0 20px rgba(255, 136, 68, 0.3);
+        }
+
+        /* ===== ИНФО ===== */
+        .player-info {
+            min-width: 120px;
+            flex: 0 1 180px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-info .track-name {
+            font-family: 'Russo One', sans-serif;
+            font-size: 13px;
+            color: #fff;
+            transition: 0.3s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .player-bar.playing .player-info .track-name {
+            color: #88ff88;
+        }
+
+        .player-info .track-artist {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 11px;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .player-bar.playing .player-info .track-artist {
+            color: #999;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-controls button {
+            background: transparent;
+            border: none;
+            color: #666;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-controls button:hover {
+            color: #88ff88;
+            background: rgba(0, 200, 100, 0.05);
+        }
+
+        .player-controls .btn-play {
+            font-size: 20px;
+            background: rgba(0, 200, 100, 0.08);
+            border: 1px solid rgba(0, 200, 100, 0.15);
+            color: #88ff88;
+        }
+
+        .player-controls .btn-play:hover {
+            background: rgba(0, 200, 100, 0.15);
+        }
+
+        .player-controls .btn-play.playing {
+            border-color: rgba(0, 200, 100, 0.4);
+            box-shadow: 0 0 30px rgba(0, 200, 100, 0.1);
+            background: rgba(0, 200, 100, 0.12);
+        }
+
+        /* ===== ПРОГРЕСС ===== */
+        .player-progress {
+            flex: 1 1 160px;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-progress .time {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 10px;
+            color: #444;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .player-progress input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            outline: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .player-progress input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #88ff88;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 200, 100, 0.2);
+        }
+
+        .player-progress input[type="range"]::-moz-range-thumb {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #88ff88;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* ===== ГРОМКОСТЬ ===== */
+        .player-volume {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-volume span {
+            color: #444;
+            font-size: 13px;
+        }
+
+        .player-volume input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 50px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            outline: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .player-volume input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #88ff88;
+            cursor: pointer;
+        }
+
+        .player-volume input[type="range"]::-moz-range-thumb {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #88ff88;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* ===== ЗАКРЫТЬ ===== */
+        .btn-close-player {
+            background: transparent;
+            border: none;
+            color: #333;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0 4px;
+            transition: 0.3s;
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .btn-close-player:hover {
+            color: #666;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 820px) {
+            .player-bar {
+                padding: 6px 10px;
+                gap: 6px;
+                min-height: 60px;
+            }
+
+            .rick-character, .morty-character {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+            }
+
+            .rick-character .rick-label,
+            .morty-character .morty-label {
+                font-size: 5px;
+            }
+
+            .player-info {
+                flex: 0 1 100px;
+                min-width: 60px;
+            }
+
+            .player-info .track-name {
+                font-size: 11px;
+            }
+
+            .player-info .track-artist {
+                font-size: 9px;
+            }
+
+            .player-controls button {
+                font-size: 14px;
+                width: 28px;
+                height: 28px;
+            }
+
+            .player-controls .btn-play {
+                font-size: 17px;
+            }
+
+            .player-progress {
+                flex: 0 1 100px;
+                min-width: 60px;
+            }
+
+            .player-progress .time {
+                font-size: 9px;
+                min-width: 22px;
+            }
+
+            .player-volume input[type="range"] {
+                width: 35px;
+            }
+
+            .player-volume span {
+                font-size: 11px;
+            }
+
+            .btn-close-player {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .player-bar {
+                flex-wrap: wrap;
+                padding: 6px 8px;
+                min-height: 54px;
+                gap: 4px;
+            }
+
+            .rick-character, .morty-character {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+
+            .rick-character .rick-label,
+            .morty-character .morty-label {
+                display: none;
+            }
+
+            .player-info {
+                flex: 1 1 100%;
+                min-width: unset;
+                text-align: center;
+                order: -1;
+            }
+
+            .player-info .track-name {
+                font-size: 10px;
+            }
+
+            .player-info .track-artist {
+                font-size: 8px;
+            }
+
+            .player-controls {
+                order: 0;
+                flex-shrink: 0;
+            }
+
+            .player-controls button {
+                font-size: 12px;
+                width: 24px;
+                height: 24px;
+            }
+
+            .player-controls .btn-play {
+                font-size: 14px;
+            }
+
+            .player-progress {
+                order: 1;
+                flex: 1 1 100%;
+                min-width: unset;
+            }
+
+            .player-volume {
+                order: 2;
+                flex-shrink: 0;
+            }
+
+            .player-volume input[type="range"] {
+                width: 30px;
+            }
+
+            .btn-close-player {
+                order: 3;
+                position: absolute;
+                top: 2px;
+                right: 4px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .player-volume input[type="range"] {
+                width: 22px;
+            }
+
+            .player-volume span {
+                font-size: 10px;
+            }
+
+            .player-progress .time {
+                font-size: 8px;
+                min-width: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">✦ УГЫС</div>
+        <nav class="nav">
+            <a href="#">Главная</a>
+            <a href="#artists">Артисты</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">✦</div>
+            <h1>Творческое<br>объединение <span>УГЫС</span></h1>
+            <p>Звук, который ломает рамки. Здесь обитают самые необычные артисты со всего пространства.</p>
+            <button class="btn-primary" onclick="document.getElementById('artists').scrollIntoView({behavior: 'smooth'})">
+                Смотреть артистов
+            </button>
+        </div>
+    </section>
+
+    <section class="artists-section" id="artists">
+        <h2 class="section-title">✦ Наши <span>артисты</span></h2>
+        <p class="section-subtitle">Выбери свой жанр и погрузись в музыку</p>
+        <div id="genreContainer"></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Связаться с <span style="color: #d4af37;">нами</span></h2>
+        <p>По вопросам сотрудничества, букинга или просто сказать "Привет"</p>
+        <button class="btn-contact" onclick="alert('📩 Связь с УГЫС:\n\nEmail: ugys@example.com\nTelegram: @ugys_team')">
+            Написать сообщение
+        </button>
+    </section>
+
+    <footer class="footer">
+        <span>✦</span> УГЫС — 2026 <span>✦</span>
+    </footer>
+
+    <!-- ===== ПЛЕЕР RICK & MORTY ===== -->
+    <div class="player-bar hidden" id="playerBar">
+        <!-- RICK (СЛЕВА) -->
+        <div class="rick-character">
+            <div>🧪</div>
+            <div class="rick-label">RICK</div>
+        </div>
+
+        <div class="player-info">
+            <div class="track-name" id="playerTrackName">Название трека</div>
+            <div class="track-artist" id="playerArtistName">Артист</div>
+        </div>
+
+        <div class="player-controls">
+            <button onclick="playerPrevTrack()" title="Предыдущий">⏮</button>
+            <button class="btn-play" id="playerPlayBtn" onclick="playerTogglePlay()" title="Play / Пауза">▶</button>
+            <button onclick="playerNextTrack()" title="Следующий">⏭</button>
+            <button onclick="playerStop()" title="Стоп">⏹</button>
+        </div>
+
+        <div class="player-progress">
+            <span class="time" id="playerCurrentTime">0:00</span>
+            <input type="range" id="playerProgress" value="0" min="0" max="100" step="0.1">
+            <span class="time" id="playerTotalTime">0:00</span>
+        </div>
+
+        <div class="player-volume">
+            <span>🔊</span>
+            <input type="range" id="playerVolume" value="80" min="0" max="100">
+        </div>
+
+        <!-- MORTY (СПРАВА) -->
+        <div class="morty-character">
+            <div>🎨</div>
+            <div class="morty-label">MORTY</div>
+        </div>
+
+        <button class="btn-close-player" onclick="playerHide()" title="Скрыть">✕</button>
+    </div>
+
+    <script>
+        // ========================================
+        //  БАЗА ДАННЫХ
+        // ========================================
+        const tracks = [
+            { artist: "G-COMBO", genre: "Рэп", title: "Today It Was a Good Day", file: "track.mp3" },
+            { artist: "G-COMBO", genre: "Рэп", title: "Тонто Нютаг", file: "track2.mp3" },
+            { artist: "G-COMBO", genre: "Рэп", title: "На Талисман", file: "track3.mp3" },
+            { artist: "Вне фокуса", genre: "Рок", title: "Снег", file: "track4.mp3" },
+            { artist: "Вне фокуса", genre: "Рок", title: "Маяки", file: "track5.mp3" },
+            { artist: "Вне фокуса", genre: "Рок", title: "Яд", file: "track6.mp3" },
+        ];
+
+        // ========================================
+        //  ПЛЕЕР
+        // ========================================
+        let currentTrackIndex = -1;
+        let audio = null;
+        let isPlaying = false;
+        let isDragging = false;
+
+        const playerBar = document.getElementById('playerBar');
+        const playerTrackName = document.getElementById('playerTrackName');
+        const playerArtistName = document.getElementById('playerArtistName');
+        const playerPlayBtn = document.getElementById('playerPlayBtn');
+        const playerProgress = document.getElementById('playerProgress');
+        const playerCurrentTime = document.getElementById('playerCurrentTime');
+        const playerTotalTime = document.getElementById('playerTotalTime');
+        const playerVolume = document.getElementById('playerVolume');
+
+        // === ЗВУК ===
+        function playUndergroundSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const bufferSize = audioCtx.sampleRate * 0.05;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 250;
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start(audioCtx.currentTime);
+                noise.stop(audioCtx.currentTime + 0.08);
+            } catch(e) {}
+        }
+
+        // === ПОКАЗ / СКРЫТИЕ ===
+        function playerShow() {
+            playerBar.classList.remove('hidden');
+        }
+
+        function playerHide() {
+            if (audio) {
+                audio.pause();
+                isPlaying = false;
+            }
+            playerBar.classList.remove('playing');
+            playerBar.classList.add('hidden');
+            playerPlayBtn.textContent = '▶';
+            playerPlayBtn.classList.remove('playing');
+        }
+
+        // === ЗАГРУЗКА ТРЕКА ===
+        function playerLoadTrack(index) {
+            if (index < 0 || index >= tracks.length) return;
+            if (audio) {
+                audio.pause();
+                audio = null;
+            }
+            currentTrackIndex = index;
+            const track = tracks[index];
+            playerTrackName.textContent = track.title;
+            playerArtistName.textContent = track.artist;
+            audio = new Audio('music/' + track.file);
+            audio.volume = playerVolume.value / 100;
+            audio.addEventListener('loadedmetadata', function() {
+                const total = formatTime(audio.duration);
+                playerTotalTime.textContent = total;
+                playerProgress.max = audio.duration;
+            });
+            audio.addEventListener('timeupdate', function() {
+                if (!isDragging) {
+                    playerProgress.value = audio.currentTime;
+                    playerCurrentTime.textContent = formatTime(audio.currentTime);
+                }
+            });
+            audio.addEventListener('ended', function() {
+                playerNextTrack();
+            });
+            playerShow();
+            playerPlay();
+        }
+
+        // === УПРАВЛЕНИЕ ===
+        function playerTogglePlay() {
+            if (isPlaying) {
+                playerPause();
+            } else {
+                playerPlay();
+            }
+        }
+
+        function playerPlay() {
+            if (!audio) return;
+            audio.play();
+            isPlaying = true;
+            playerPlayBtn.textContent = '⏸';
+            playerPlayBtn.classList.add('playing');
+            playerBar.classList.add('playing');
+            playUndergroundSound();
+        }
+
+        function playerPause() {
+            if (!audio) return;
+            audio.pause();
+            isPlaying = false;
+            playerPlayBtn.textContent = '▶';
+            playerPlayBtn.classList.remove('playing');
+            playerBar.classList.remove('playing');
+            playUndergroundSound();
+        }
+
+        function playerStop() {
+            if (!audio) return;
+            audio.pause();
+            audio.currentTime = 0;
+            isPlaying = false;
+            playerPlayBtn.textContent = '▶';
+            playerPlayBtn.classList.remove('playing');
+            playerBar.classList.remove('playing');
+            playerProgress.value = 0;
+            playerCurrentTime.textContent = '0:00';
+            playUndergroundSound();
+        }
+
+        function playerNextTrack() {
+            const next = (currentTrackIndex + 1) % tracks.length;
+            playerLoadTrack(next);
+        }
+
+        function playerPrevTrack() {
+            const prev = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            playerLoadTrack(prev);
+        }
+
+        // === ПЕРЕМОТКА ===
+        playerProgress.addEventListener('input', function() {
+            isDragging = true;
+        });
+
+        playerProgress.addEventListener('change', function() {
+            if (audio) {
+                audio.currentTime = parseFloat(playerProgress.value);
+                playerCurrentTime.textContent = formatTime(audio.currentTime);
+            }
+            isDragging = false;
+        });
+
+        // === ГРОМКОСТЬ ===
+        playerVolume.addEventListener('input', function() {
+            if (audio) {
+                audio.volume = playerVolume.value / 100;
+            }
+        });
+
+        // === ФОРМАТ ВРЕМЕНИ ===
+        function formatTime(seconds) {
+            if (!seconds || isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + (secs < 10 ? '0' : '') + secs;
+        }
+
+        // === ЗАПУСК С КАРТОЧКИ ===
+        function playTrackFromCard(file, artist, title) {
+            let index = tracks.findIndex(t => t.file === file);
+            if (index === -1) {
+                index = tracks.findIndex(t => t.title === title && t.artist === artist);
+            }
+            if (index === -1) {
+                for (let i = 0; i < tracks.length; i++) {
+                    if (tracks[i].file === file) {
+                        index = i;
+                        break;
+                    }
+                }
+            }
+            if (index === -1) {
+                if (audio) {
+                    audio.pause();
+                    audio = null;
+                }
+                currentTrackIndex = -1;
+                playerTrackName.textContent = title;
+                playerArtistName.textContent = artist;
+                audio = new Audio('music/' + file);
+                audio.volume = playerVolume.value / 100;
+                audio.addEventListener('loadedmetadata', function() {
+                    const total = formatTime(audio.duration);
+                    playerTotalTime.textContent = total;
+                    playerProgress.max = audio.duration;
+                });
+                audio.addEventListener('timeupdate', function() {
+                    if (!isDragging) {
+                        playerProgress.value = audio.currentTime;
+                        playerCurrentTime.textContent = formatTime(audio.currentTime);
+                    }
+                });
+                audio.addEventListener('ended', function() {
+                    playerNextTrack();
+                });
+                playerShow();
+                playerPlay();
+                return;
+            }
+            playerLoadTrack(index);
+        }
+
+        // ========================================
+        //  ОТРИСОВКА ЖАНРОВ
+        // ========================================
+        function renderGenres() {
+            const container = document.getElementById('genreContainer');
+            container.innerHTML = '';
+            const genresMap = {};
+            tracks.forEach(track => {
+                if (!genresMap[track.genre]) {
+                    genresMap[track.genre] = [];
+                }
+                genresMap[track.genre].push(track);
+            });
+            const genreIcons = {
+                'Рэп': '🎤',
+                'Рок': '🎸',
+                'Хип-хоп': '🎧',
+                'Электроника': '🎹',
+                'Джаз': '🎷',
+                'Блюз': '🎵',
+                'Поп': '🎶',
+                'Метал': '🤘',
+            };
+            const defaultIcon = '🎵';
+            for (const [genreName, tracksList] of Object.entries(genresMap)) {
+                const genreBlock = document.createElement('div');
+                genreBlock.className = 'genre-section';
+                const artistsInGenre = new Set();
+                tracksList.forEach(t => artistsInGenre.add(t.artist));
+                const icon = genreIcons[genreName] || defaultIcon;
+                genreBlock.innerHTML = `
+                    <div class="genre-header">
+                        <span class="genre-icon">${icon}</span>
+                        <h3>${genreName}</h3>
+                        <span class="genre-count">${artistsInGenre.size} ${artistsInGenre.size === 1 ? 'артист' : 'артиста'}</span>
+                    </div>
+                    <div class="artists-grid" id="grid-${genreName}">
+                    </div>
+                `;
+                container.appendChild(genreBlock);
+                const artistsMap = {};
+                tracksList.forEach(track => {
+                    if (!artistsMap[track.artist]) {
+                        artistsMap[track.artist] = [];
+                    }
+                    artistsMap[track.artist].push(track);
+                });
+                const grid = genreBlock.querySelector('.artists-grid');
+                const emojis = ['🎤', '🎹', '🎸', '🎵', '🎧', '🥁', '🎷', '🎺', '🎻'];
+                let index = 0;
+                for (const [artistName, artistTracks] of Object.entries(artistsMap)) {
+                    const card = document.createElement('div');
+                    card.className = 'artist-card';
+                    const emoji = emojis[index % emojis.length];
+                    index++;
+                    let buttonsHTML = '';
+                    artistTracks.forEach(track => {
+                        buttonsHTML += `
+                            <button class="btn-track" onclick="playTrackFromCard('${track.file}', '${track.artist}', '${track.title}')">
+                                ▶ ${track.title}
+                            </button>
+                        `;
+                    });
+                    card.innerHTML = `
+                        <div class="artist-avatar">${emoji}</div>
+                        <h3>${artistName}</h3>
+                        <div class="track-count"><span>${artistTracks.length}</span> ${artistTracks.length === 1 ? 'трек' : 'трека'}</div>
+                        <div class="track-buttons">
+                            ${buttonsHTML}
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            }
+        }
+
+        // ========================================
+        //  ЗАПУСК
+        // ========================================
+        renderGenres();
+        console.log('🚀 УГЫС загружен! Всего треков:', tracks.length);
+        console.log('🧪 RICK & MORTY плеер активирован!');
+    </script>
+
+</body>
+</html>
